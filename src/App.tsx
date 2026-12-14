@@ -1,8 +1,17 @@
+
+import { Header } from "./components/Header";
+import { Feed } from "./components/Feed";
+import { posts } from "./data/seed";
+
 function App() {
   return (
-    <main>
-      <h1>Chirpy</h1>
-    </main>
+    <>
+      <Header />
+
+      <main>
+        <Feed posts={posts} />
+      </main>
+    </>
   );
 }
 
