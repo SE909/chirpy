@@ -12,6 +12,7 @@ interface PostBase {
   author: User;
   createdAt: string;
   likes: number;
+  likedByMe: boolean;
   comments: number;
 }
 

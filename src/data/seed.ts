@@ -1,4 +1,3 @@
-
 import type { Post, User } from "../types";
 
 const alice: User = {
@@ -27,6 +26,8 @@ const clara: User = {
 
 export const users: User[] = [alice, bob, clara];
 
+export const currentUser: User = alice;
+
 export const posts: Post[] = [
   {
     id: "p-1",
@@ -35,6 +36,7 @@ export const posts: Post[] = [
     content: "Premier post sur Chirpy !",
     createdAt: "2026-12-14T08:30:00Z",
     likes: 42,
+    likedByMe: true,
     comments: 3,
   },
   {
@@ -44,6 +46,7 @@ export const posts: Post[] = [
     content: "JSX, c'est juste du JavaScript.",
     createdAt: "2026-12-14T09:10:00Z",
     likes: 7,
+    likedByMe: false,
     comments: 0,
   },
   {
@@ -53,6 +56,7 @@ export const posts: Post[] = [
     content: "Un nouveau projet React commence aujourd'hui !",
     createdAt: "2026-12-14T09:30:00Z",
     likes: 15,
+    likedByMe: false,
     comments: 2,
   },
   {
@@ -62,6 +66,7 @@ export const posts: Post[] = [
     content: "TypeScript permet de mieux structurer nos applications.",
     createdAt: "2026-12-14T10:00:00Z",
     likes: 28,
+    likedByMe: false,
     comments: 5,
   },
   {
@@ -71,6 +76,7 @@ export const posts: Post[] = [
     content: "La pratique quotidienne est essentielle pour progresser.",
     createdAt: "2026-12-14T10:30:00Z",
     likes: 19,
+    likedByMe: false,
     comments: 4,
   },
   {
@@ -82,6 +88,7 @@ export const posts: Post[] = [
       "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=900",
     createdAt: "2026-12-14T11:00:00Z",
     likes: 35,
+    likedByMe: false,
     comments: 6,
   },
 ];
