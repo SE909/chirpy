@@ -1,6 +1,7 @@
 
 import type { User } from "../types";
 import { Avatar } from "./Avatar";
+import { formatRelativeTime } from "../utils/date";
 
 interface PostHeaderProps {
   author: User;
@@ -8,18 +9,17 @@ interface PostHeaderProps {
 }
 
 export function PostHeader({ author, createdAt }: PostHeaderProps) {
-  const formattedDate = new Date(createdAt).toLocaleString("fr-FR", {
-    dateStyle: "short",
-    timeStyle: "short",
-  });
-
   return (
     <header className="post-header">
       <Avatar user={author} />
-      <div>
+
+      <div className="post-header__info">
         <h3>{author.displayName}</h3>
         <p>@{author.username}</p>
-        <time dateTime={createdAt}>{formattedDate}</time>
+
+        <time dateTime={createdAt}>
+          {formatRelativeTime(createdAt)}
+        </time>
       </div>
     </header>
   );

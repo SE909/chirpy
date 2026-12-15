@@ -30,6 +30,7 @@ export const users: User[] = [alice, bob, clara];
 export const posts: Post[] = [
   {
     id: "p-1",
+    kind: "text",
     author: alice,
     content: "Premier post sur Chirpy !",
     createdAt: "2026-12-14T08:30:00Z",
@@ -38,6 +39,7 @@ export const posts: Post[] = [
   },
   {
     id: "p-2",
+    kind: "text",
     author: bob,
     content: "JSX, c'est juste du JavaScript.",
     createdAt: "2026-12-14T09:10:00Z",
@@ -46,6 +48,7 @@ export const posts: Post[] = [
   },
   {
     id: "p-3",
+    kind: "text",
     author: clara,
     content: "Un nouveau projet React commence aujourd'hui !",
     createdAt: "2026-12-14T09:30:00Z",
@@ -54,6 +57,7 @@ export const posts: Post[] = [
   },
   {
     id: "p-4",
+    kind: "text",
     author: alice,
     content: "TypeScript permet de mieux structurer nos applications.",
     createdAt: "2026-12-14T10:00:00Z",
@@ -62,10 +66,22 @@ export const posts: Post[] = [
   },
   {
     id: "p-5",
+    kind: "text",
     author: bob,
     content: "La pratique quotidienne est essentielle pour progresser.",
     createdAt: "2026-12-14T10:30:00Z",
     likes: 19,
     comments: 4,
+  },
+  {
+    id: "p-6",
+    kind: "image",
+    author: clara,
+    content: "Voici un aperçu de mon espace de développement !",
+    imageUrl:
+      "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=900",
+    createdAt: "2026-12-14T11:00:00Z",
+    likes: 35,
+    comments: 6,
   },
 ];

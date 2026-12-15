@@ -7,11 +7,22 @@ export interface User {
   bio: string;
 }
 
-export interface Post {
+interface PostBase {
   id: string;
   author: User;
-  content: string;
   createdAt: string;
   likes: number;
   comments: number;
 }
+
+export type Post =
+  | (PostBase & {
+      kind: "text";
+      content: string;
+      imageUrl?: never;
+    })
+  | (PostBase & {
+      kind: "image";
+      content: string;
+      imageUrl: string;
+    });
