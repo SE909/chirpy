@@ -1,4 +1,6 @@
+import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
+import { getCurrentUser } from "./api/posts";
 import { Feed } from "./components/Feed";
 import { FeedToolbar } from "./components/FeedToolbar";
 import type { SortMode } from "./components/FeedToolbar";
@@ -6,67 +8,35 @@ import { Header } from "./components/Header";
 import { Layout } from "./components/Layout";
 import { NewPostForm } from "./components/NewPostForm";
 import { WhoToFollow } from "./components/WhoToFollow";
-import { currentUser, posts as initialPosts, users } from "./data/seed";
-import type { Post } from "./types";
-
-const suggestedUsers = users.filter((user) => user.id !== currentUser.id);
-
-function compareRecent(first: Post, second: Post) {
-  return Date.parse(second.createdAt) - Date.parse(first.createdAt);
-}
-
-function comparePopular(first: Post, second: Post) {
-  return second.likes - first.likes || compareRecent(first, second);
-}
+import { usePosts } from "./hooks/usePosts";
 
 function App() {
-  const [posts, setPosts] = useState<Post[]>(initialPosts);
+  const posts = usePosts();
+  const currentUser = useQuery({
+    queryKey: ["currentUser"],
+    queryFn: ({ signal }) => getCurrentUser(signal),
+    enabled: Boolean(import.meta.env.VITE_DEV_TOKEN),
+    retry: false,
+  });
+
   const [query, setQuery] = useState("");
   const [sortMode, setSortMode] = useState<SortMode>("recent");
+  const [favoritesOnly, setFavoritesOnly] = useState(false);
   const [followingIds, setFollowingIds] = useState<string[]>([]);
 
+  const currentUserId = currentUser.data?.id;
+  const allPosts = posts.data ?? [];
+  const suggestedUsers = [...new Map(allPosts.map(({ author }) => [author.id, author])).values()]
+    .filter((user) => user.id !== currentUserId);
   const trimmedQuery = query.trim();
   const searchText = trimmedQuery.toLowerCase();
-  const visiblePosts = posts
+  const visiblePosts = allPosts
+    .filter((post) => !favoritesOnly || post.favoritedByMe)
     .filter((post) => post.content.toLowerCase().includes(searchText))
-    .sort(sortMode === "popular" ? comparePopular : compareRecent);
-
-  function toggleLike(postId: string) {
-    setPosts((previous) =>
-      previous.map((post) =>
-        post.id === postId
-          ? {
-              ...post,
-              likes: post.likes + (post.likedByMe ? -1 : 1),
-              likedByMe: !post.likedByMe,
-            }
-          : post,
-      ),
-    );
-  }
-
-  function handleCreate(content: string) {
-    const newPost: Post = {
-      id: crypto.randomUUID(),
-      kind: "text",
-      author: currentUser,
-      content,
-      createdAt: new Date().toISOString(),
-      likes: 0,
-      comments: 0,
-      likedByMe: false,
-    };
-
-    setPosts((previous) => [newPost, ...previous]);
-    setQuery("");
-    setSortMode("recent");
-  }
-
-  function handleDelete(postId: string) {
-    setPosts((previous) =>
-      previous.filter((post) => post.id !== postId || post.author.id !== currentUser.id),
-    );
-  }
+    .sort((a, b) => {
+      const recent = Date.parse(b.createdAt) - Date.parse(a.createdAt);
+      return sortMode === "popular" ? b.likes - a.likes || recent : recent;
+    });
 
   function toggleFollow(userId: string) {
     setFollowingIds((previous) =>
@@ -74,6 +44,12 @@ function App() {
         ? previous.filter((id) => id !== userId)
         : [...previous, userId],
     );
+  }
+
+  function showNewPost() {
+    setQuery("");
+    setSortMode("recent");
+    setFavoritesOnly(false);
   }
 
   return (
@@ -87,20 +63,27 @@ function App() {
         />
       }
     >
-      <NewPostForm onCreate={handleCreate} />
+      <NewPostForm onPublished={showNewPost} />
+      {currentUser.error && <p role="alert">Compte de développement : {currentUser.error.message}</p>}
       <FeedToolbar
         query={query}
         sortMode={sortMode}
+        favoritesOnly={favoritesOnly}
         onQueryChange={setQuery}
         onSortChange={setSortMode}
+        onToggleFavorites={() => setFavoritesOnly((previous) => !previous)}
       />
-      <Feed
-        posts={visiblePosts}
-        query={trimmedQuery}
-        currentUserId={currentUser.id}
-        onToggleLike={toggleLike}
-        onDelete={handleDelete}
-      />
+      {posts.isPending && <p role="status">Chargement…</p>}
+      {posts.error && (
+        <p role="alert">
+          {posts.error.message}{" "}
+          <button type="button" onClick={() => void posts.refetch()}>Réessayer</button>
+        </p>
+      )}
+      {posts.data && (
+        <Feed posts={visiblePosts} query={trimmedQuery} currentUserId={currentUserId}
+          favoritesOnly={favoritesOnly} />
+      )}
     </Layout>
   );
 }

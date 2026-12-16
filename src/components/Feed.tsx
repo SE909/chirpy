@@ -5,18 +5,19 @@ import "./Feed.css";
 interface FeedProps {
   posts: Post[];
   query: string;
-  currentUserId: string;
-  onToggleLike: (postId: string) => void;
-  onDelete: (postId: string) => void;
+  currentUserId: string | undefined;
+  favoritesOnly: boolean;
 }
 
-export function Feed({ posts, query, currentUserId, onToggleLike, onDelete }: FeedProps) {
+export function Feed({ posts, query, currentUserId, favoritesOnly }: FeedProps) {
   if (posts.length === 0) {
+    const emptyMessage = query
+      ? `Aucun post ne contient « ${query} ».`
+      : favoritesOnly ? "Aucun favori pour l’instant." : "Aucun post pour l’instant.";
+
     return (
       <section className="feed-empty">
-        <p className="feed-empty__title">
-          {query ? `Aucun post ne contient « ${query} ».` : "Aucun post pour l'instant."}
-        </p>
+        <p className="feed-empty__title">{emptyMessage}</p>
       </section>
     );
   }
@@ -24,16 +25,7 @@ export function Feed({ posts, query, currentUserId, onToggleLike, onDelete }: Fe
   return (
     <section className="feed">
       <h2>Fil d'actualité</h2>
-
-      {posts.map((post) => (
-        <PostCard
-          key={post.id}
-          post={post}
-          currentUserId={currentUserId}
-          onToggleLike={() => onToggleLike(post.id)}
-          onDelete={() => onDelete(post.id)}
-        />
-      ))}
+      {posts.map((post) => <PostCard key={post.id} post={post} currentUserId={currentUserId} />)}
     </section>
   );
 }

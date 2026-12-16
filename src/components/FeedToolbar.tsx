@@ -5,6 +5,8 @@ export type SortMode = "recent" | "popular";
 interface FeedToolbarProps {
   query: string;
   sortMode: SortMode;
+  favoritesOnly: boolean;
+  onToggleFavorites: () => void;
   onQueryChange: (query: string) => void;
   onSortChange: (mode: SortMode) => void;
 }
@@ -12,6 +14,8 @@ interface FeedToolbarProps {
 export function FeedToolbar({
   query,
   sortMode,
+  favoritesOnly,
+  onToggleFavorites,
   onQueryChange,
   onSortChange,
 }: FeedToolbarProps) {
@@ -44,6 +48,8 @@ export function FeedToolbar({
         >
           Populaires
         </button>
+        <button type="button" className="segmented__btn" aria-pressed={favoritesOnly}
+          onClick={onToggleFavorites}>Favoris</button>
       </div>
     </div>
   );

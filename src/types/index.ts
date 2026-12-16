@@ -1,29 +1,18 @@
-
 export interface User {
   id: string;
   username: string;
   displayName: string;
-  avatarUrl: string;
   bio: string;
+  createdAt?: string;
+  avatarUrl?: string;
 }
 
-interface PostBase {
+export interface Post {
   id: string;
   author: User;
+  content: string;
   createdAt: string;
   likes: number;
   likedByMe: boolean;
-  comments: number;
+  favoritedByMe?: boolean;
 }
-
-export type Post =
-  | (PostBase & {
-      kind: "text";
-      content: string;
-      imageUrl?: never;
-    })
-  | (PostBase & {
-      kind: "image";
-      content: string;
-      imageUrl: string;
-    });
