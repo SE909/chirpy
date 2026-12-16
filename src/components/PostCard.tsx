@@ -8,9 +8,12 @@ import "./PostCard.css";
 
 interface PostCardProps {
   post: Post;
+  currentUserId: string;
+  onToggleLike: () => void;
+  onDelete: () => void;
 }
 
-export function PostCard({ post }: PostCardProps) {
+export function PostCard({ post, currentUserId, onToggleLike, onDelete }: PostCardProps) {
   return (
     <article className="post-card">
       <PostHeader
@@ -30,6 +33,9 @@ export function PostCard({ post }: PostCardProps) {
       <PostActions
         likes={post.likes}
         comments={post.comments}
+        liked={post.likedByMe}
+        onToggleLike={onToggleLike}
+        {...(post.author.id === currentUserId ? { onDelete } : {})}
       />
     </article>
   );
