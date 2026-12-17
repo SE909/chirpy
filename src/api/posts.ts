@@ -1,14 +1,10 @@
 import { apiFetch } from "./client";
-import type { Post, User } from "../types";
+import type { Post } from "../types";
 
 export const postsKey = ["posts"] as const;
 
 export function getPosts(signal: AbortSignal) {
   return apiFetch<Post[]>("/posts", { signal });
-}
-
-export function getCurrentUser(signal: AbortSignal) {
-  return apiFetch<User>("/auth/me", { signal });
 }
 
 export function createPost(content: string) {
@@ -23,7 +19,7 @@ export function toggleLike(id: string) {
 }
 
 export function removePost(id: string) {
-  return apiFetch<{ id: string }>(`/posts/${encodeURIComponent(id)}`, { method: "DELETE" });
+  return apiFetch<void>(`/posts/${encodeURIComponent(id)}`, { method: "DELETE" });
 }
 
 export function editPost({ id, content }: { id: string; content: string }) {

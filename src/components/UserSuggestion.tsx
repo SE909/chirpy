@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import type { User } from "../types";
 import { Avatar } from "./Avatar";
 
@@ -12,7 +13,7 @@ export function UserSuggestion({ user, following, onToggleFollow }: UserSuggesti
     <li className="user-row">
       <Avatar user={user} size={40} />
       <div className="user-row__meta">
-        <strong className="user-row__name">{user.displayName}</strong>
+        <Link className="user-row__name" to={`/profile/${user.username}`}>{user.displayName}</Link>
         <span className="user-row__handle">@{user.username}</span>
       </div>
       <button

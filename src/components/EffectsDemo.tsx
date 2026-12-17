@@ -10,7 +10,7 @@ export function EffectsDemo() {
   const { posts, loading, error } = usePostsEffect();
 
   return (
-    <Layout header={<Header followingCount={0} />} sidebar={null}>
+    <Layout header={<Header />}>
       {loading && <p role="status">Chargement…</p>}
       {error && <p role="alert">{error.message}</p>}
       <section className="feed" aria-label="Fil avec useEffect">

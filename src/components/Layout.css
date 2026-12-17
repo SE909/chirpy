@@ -47,3 +47,7 @@
     position: static;
   }
 }
+.layout.layout--single {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "header" "main";
+}
